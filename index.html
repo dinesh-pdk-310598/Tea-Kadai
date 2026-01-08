@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deena's Tea Kadai - Menu & Billing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Deena's Tea Kadai</p>
+      <h1>Fresh bites & hot sips</h1>
+      <p class="subtitle">Tap an item to add it to your bill instantly.</p>
+    </div>
+    <div class="header-actions">
+      <button id="manageMenuBtn" class="secondary">Manage menu</button>
+      <button id="salesReportBtn" class="secondary">Sales report</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel menu-panel">
+      <div class="panel-header">
+        <h2>Menu</h2>
+        <p class="muted">Click to add to cart</p>
+      </div>
+      <div id="menuGrid" class="menu-grid"></div>
+    </section>
+
+    <section class="panel cart-panel" id="billArea">
+      <div class="panel-header">
+        <h2>Bill</h2>
+        <p class="muted">Live cart overview</p>
+      </div>
+      <div id="cartList" class="cart-list"></div>
+      <div class="totals">
+        <div><span>Items</span><span id="cartCount">0</span></div>
+        <div><span>Subtotal</span><span id="cartSubtotal">₹0.00</span></div>
+        <div class="total-row"><span>Total</span><span id="cartTotal">₹0.00</span></div>
+      </div>
+      <div class="cart-actions">
+        <button id="printBillBtn" class="secondary">Print bill</button>
+        <button id="payNowBtn" class="primary">Pay now</button>
+        <button id="clearCartBtn" class="danger ghost">Clear cart</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="qrModal">
+    <div class="modal-content">
+      <button class="close" id="closeQr">&times;</button>
+      <h3>Scan to pay</h3>
+      <p class="muted">Show this to the customer</p>
+      <img src="assets/qr-placeholder.svg" alt="QR code" class="qr-img" />
+      <button class="secondary" id="checkoutBtn">Confirm payment & log sale</button>
+    </div>
+  </div>
+
+  <div class="modal" id="manageModal">
+    <div class="modal-content wide manage">
+      <button class="close" id="closeManage">&times;</button>
+      <h3>Manage menu</h3>
+      <form id="menuForm" class="form-grid">
+        <input type="hidden" id="menuId" />
+        <label>
+          Name
+          <input id="menuName" required placeholder="e.g., Idly" />
+        </label>
+        <label>
+          Price (₹)
+          <input id="menuPrice" type="number" min="0" step="0.5" required />
+        </label>
+        <label>
+          Image URL
+          <input id="menuImage" placeholder="https://example.com/idly.jpg" />
+        </label>
+        <label>
+          Upload image
+          <input id="menuImageFile" type="file" accept="image/*" />
+        </label>
+        <label>
+          Category
+          <input id="menuCategory" placeholder="Breakfast / Beverage" />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="primary" id="saveMenuBtn">Save item</button>
+          <button type="button" id="resetMenuBtn" class="secondary ghost">Reset</button>
+        </div>
+      </form>
+      <div class="table-actions spread">
+        <div class="group">
+          <span class="muted">Reorder items</span>
+        </div>
+        <button class="primary" id="saveMenuChangesBtn" disabled>Save changes</button>
+      </div>
+      <div class="table-wrapper manage-table">
+        <table class="data-table" id="menuTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Category</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="salesModal">
+    <div class="modal-content wide">
+      <button class="close" id="closeSales">&times;</button>
+      <h3>Sales report</h3>
+      <div class="table-actions spread">
+        <div class="group">
+          <button class="secondary" id="salesDayBtn">Day wise</button>
+          <button class="secondary" id="salesMonthBtn">Month wise</button>
+          <button class="secondary" id="salesYearBtn">Year wise</button>
+        </div>
+        <button class="secondary" id="downloadSalesBtn">Download report (CSV)</button>
+      </div>
+      <div id="reportSummary" class="report-summary"></div>
+      <div class="table-wrapper">
+        <table class="data-table" id="salesTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Total (₹)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
